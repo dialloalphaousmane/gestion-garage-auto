@@ -47,10 +47,10 @@ Les informations sont de plusieurs types, mais sont gérées par la même table.
   
 ## Technologies
 ***
-L'application a été réalisée à l'aide de Symfony 6.4 avec asset-mapper et easyAdmin.
+L'application a été réalisée à l'aide de Symfony 7 avec asset-mapper et easyAdmin.
 La version de PHP utilisée est la version 8.3.
 Pour la partie front, l'application utilise HTML5, CSS3, Bootstrap et un peu de Javascript.
-Elle utilise une base de données de type mysql (MariaDB).
+Elle utilise une base de données de type mysql .
 ***
 ## Installation
 ***
@@ -86,8 +86,8 @@ $ symfony server:start
 et le site devrait normalement fonctionner.
 ***
 # Connection en tant qu'admin :
-email : vparrot@test.com
-Mot de passe : VParrot
+email : alpha@test.com
+Mot de passe : alpho224
 
 (ou bien créer un nouvel administrateur directement dans votre Gestionnaire de Base de données)
 ***
