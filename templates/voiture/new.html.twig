@@ -1,0 +1,55 @@
+{% extends 'dash_base.html.twig' %}
+
+{% block title %}Ajouter un nouveau véhicule{% endblock %}
+
+{% block breadcrumb_items %}
+    <li class="breadcrumb-item"><a href="{{ path('app_dash') }}">Tableau de bord</a></li>
+    <li class="breadcrumb-item"><a href="{{ path('app_voiture_index') }}">Véhicules</a></li>
+    <li class="breadcrumb-item active">Nouveau véhicule</li>
+{% endblock %}
+
+
+    
+
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center">
+        <div>
+            <h1 class="mb-0">
+                <i class="bi bi-car-front text-primary me-2"></i>
+                Ajouter un nouveau véhicule
+            </h1>
+            <p class="text-muted mb-0">Remplissez les informations du véhicule</p>
+        </div>
+        <a href="{{ path('app_voiture_index') }}" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left me-1"></i> Retour à la liste
+        </a>
+    </div>
+<div class="row">
+    <div class="col-lg-8 mx-auto">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4">
+                {{ include('voiture/_form.html.twig', {
+                    'button_label': 'Créer le véhicule',
+                    'button_class': 'btn-success'
+                }) }}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block stylesheets %}
+{{ parent() }}
+<style>
+    .card {
+        border-radius: 0.5rem;
+        overflow: hidden;
+    }
+    .page-title {
+        border-bottom: 1px solid #eee;
+        padding-bottom: 1rem;
+        margin-bottom: 2rem;
+    }
+</style>
+{% endblock %}

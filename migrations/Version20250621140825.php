@@ -10,7 +10,7 @@ use Doctrine\Migrations\AbstractMigration;
 /**
  * Auto-generated Migration: Please modify to your needs!
  */
-final class Version20240208180803 extends AbstractMigration
+final class Version20250621140825 extends AbstractMigration
 {
     public function getDescription(): string
     {
@@ -20,16 +20,12 @@ final class Version20240208180803 extends AbstractMigration
     public function up(Schema $schema): void
     {
         // this up() migration is auto-generated, please modify it to your needs
-        $this->addSql('ALTER TABLE galery ADD vehicle_id INT DEFAULT NULL');
-        $this->addSql('ALTER TABLE galery ADD CONSTRAINT FK_B5D5320545317D1 FOREIGN KEY (vehicle_id) REFERENCES second_hand_car (id)');
-        $this->addSql('CREATE INDEX IDX_B5D5320545317D1 ON galery (vehicle_id)');
+        $this->addSql('CREATE TABLE voiture (id INT AUTO_INCREMENT NOT NULL, nom VARCHAR(255) NOT NULL, modele VARCHAR(255) NOT NULL, marque VARCHAR(255) NOT NULL, prix NUMERIC(10, 0) NOT NULL, PRIMARY KEY(id)) DEFAULT CHARACTER SET utf8mb4 COLLATE `utf8mb4_unicode_ci` ENGINE = InnoDB');
     }
 
     public function down(Schema $schema): void
     {
         // this down() migration is auto-generated, please modify it to your needs
-        $this->addSql('ALTER TABLE galery DROP FOREIGN KEY FK_B5D5320545317D1');
-        $this->addSql('DROP INDEX IDX_B5D5320545317D1 ON galery');
-        $this->addSql('ALTER TABLE galery DROP vehicle_id');
+        $this->addSql('DROP TABLE voiture');
     }
 }

@@ -1,63 +1,178 @@
 {% extends 'base.html.twig' %}
 
 {% block body %}
-    <div class="row my-3 mx-1">
+    {# Flash messages #}
+    <div class="container mt-4">
         {% for message in app.flashes('success') %}
-            <div class="alert alert-success mt-4">
-                <h6>{{message}}<h6>
+            <div class="alert alert-success alert-dismissible fade show">
+                <i class="bi bi-check-circle-fill me-2"></i>
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
             </div>
         {% endfor %}
     </div>
-    <div class="container">
+
+    {# Accueil section #}
+    <div class="container my-5">
         {% include "partials/_accueil.html.twig" %}
     </div>
-    <div class="justify-content-around reviews">
-        <div class="row flex-row">
-            <div class="col-8">
-                <h2> Les commentaires de nos clients : </h2>
+
+    {# Reviews section #}
+    <section class="reviews-section bg-light py-5">
+        <div class="container">
+            {# Header with title and button #}
+            <div class="d-flex justify-content-between align-items-center mb-5">
+                <h2 class="display-5 fw-bold text-primary">
+                    <i class="bi bi-chat-square-quote-fill me-3"></i>
+                    Les commentaires de nos clients
+                </h2>
+                <a href="#formComment" class="btn btn-primary btn-lg shadow-sm">
+                    <i class="bi bi-pencil-square me-2"></i>
+                    Déposer un commentaire
+                </a>
             </div>
-            <div class="col-4">
-                <a href="#formComment" class="btn btn-primary"> Déposer un commentaire </a>
+
+            {# Average rating #}
+            <div class="card mb-5 border-0 shadow-sm">
+                <div class="card-body p-4">
+                    {% if averageRate %}
+                        <div class="d-flex align-items-center">
+                            <h5 class="fw-bold mb-0 me-3">Note moyenne :</h5>
+                            <div class="rate average-rate">
+                                {% for i in range(5, 1, -1) %}
+                                    <input disabled="disabled" type="radio" id="avgstar{{ i }}" name="avgrate" value="{{ i }}" {{ averageRate == i ? 'checked="checked"' : '' }}/>
+                                    <label for="avgstar{{ i }}" title="{{ i }} étoiles">{{ i }} étoiles</label>
+                                {% endfor %}
+                            </div>
+                            <span class="ms-3 badge bg-primary rounded-pill fs-6">{{ averageRate|number_format(1) }}/5</span>
+                        </div>
+                    {% else %}
+                        <p class="mb-0 text-muted">Nous n'avons pas encore reçu de note.</p>
+                    {% endif %}
+                </div>
             </div>
-        </div>
-        <div class="row">
-            <div class="col">
-                {% if averageRate %}
-                    <div class="row align-items-center">
-                        <h5 class="fw-bold">Note moyenne :</h5>
-                        <div class="rate col-6">
-                            {% for i in range(5, 1, -1) %}
-                                <input disabled="disabled" type="radio" id="avgstar{{ i }}" name="avgrate" value="{{ i }}" {{ averageRate == i ? 'checked="checked"' : '' }}/>
-                                <label for="avgstar{{ i }}" title="{{ i }} étoiles">{{ i }} étoiles</label>
-                            {% endfor %}
+
+            {# Reviews list #}
+            <div class="row g-4">
+                {% if reviewsApproved|length > 0 %}
+                    {% for review in reviewsApproved %}
+                        <div class="col-12">
+                            <div class="card h-100 border-0 shadow-sm">
+                                <div class="card-body p-4">
+                                    <div class="d-flex justify-content-between mb-3">
+                                        <div class="d-flex align-items-center">
+                                            <div class="avatar bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 40px; height: 40px;">
+                                                {{ review.username|first|upper }}
+                                            </div>
+                                            <h5 class="fw-bold mb-0">{{ review.username }}</h5>
+                                        </div>
+                                        <div class="rate small-rate">
+                                            {% for j in range(5, 1, -1) %}
+                                                <input disabled="disabled" type="radio" id="noteStar{{review.id}}" name="noteStar{{review.id}}" value="{{j}}" {{review.rate == j ? 'checked="checked"' : ''}}/>
+                                                <label for="noteStar{{review.id}}" title="{{j}} étoiles">{{j}} étoiles</label>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                    <div class="review-content mt-3">
+                                        <p class="mb-0">{{ review.content }}</p>
+                                    </div>
+                                    {% if review.createdAt %}
+                                        <div class="text-end mt-3">
+                                            <small class="text-muted">Posté le {{ review.createdAt|date('d/m/Y') }}</small>
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="col-12">
+                        <div class="card border-0 shadow-sm">
+                            <div class="card-body text-center py-5">
+                                <i class="bi bi-chat-square-text display-4 text-muted mb-4"></i>
+                                <h3 class="text-muted">Aucun commentaire pour le moment</h3>
+                                <p class="text-muted">Soyez le premier à partager votre expérience !</p>
+                                <a href="#formComment" class="btn btn-primary mt-3">
+                                    <i class="bi bi-pencil-square me-2"></i>
+                                    Écrire un commentaire
+                                </a>
+                            </div>
                         </div>
                     </div>
-                {% else %}
-                    <p>Nous n'avons pas encore reçu de Note. </p>
                 {% endif %}
             </div>
-        </div>
-        <div class="row">
-            {% if reviewsApproved|length > 0 %}
-                {% for review in reviewsApproved %}
-                    <div class=" row flex-row ms-3">  
-                        <div class=" col fw-bold"> {{review.username }} :</div>
-                        <div class="rate col-6">
-                            {% for j in range(5, 1, -1) %}
-                                <input disabled="disabled" type="radio" id="noteStar{{review.id}}" name="noteStar{{review.id}}" value="{{j}}" {{review.rate == j ? 'checked="checked"' : ''}}/>
-                                <label for="noteStar{{review.id}}" title="{{j}} étoiles">{{j}} étoiles</label>
-                            {% endfor %}
+
+            {# Review form #}
+            <div class="row mt-5" id="formComment">
+                <div class="col-12">
+                    <div class="card border-0 shadow-lg">
+                        <div class="card-header bg-primary text-white py-3">
+                            <h3 class="mb-0"><i class="bi bi-pencil-square me-2"></i>Votre avis compte</h3>
                         </div>
-                        <div>{{ review.content  }} <hr> </div>
+                        <div class="card-body p-4">
+                            {% include "partials/review/_form.html.twig" %}
+                        </div>
                     </div>
-                {% endfor %}
-            {% else %}
-                <p>Nous n'avons pas encore reçu de commentaires, n'hésitez pas à laisser le votre. </p>
-            {% endif %}
+                </div>
+            </div>
         </div>
-        <div class="row" id="formComment">    
-            {% include "partials/review/_form.html.twig" %}
-        </div>
-    </div>
+    </section>
 {% endblock %}
 
+{% block stylesheets %}
+    {{ parent() }}
+    <style>
+        .reviews-section {
+            background-color: #f8f9fa;
+            border-top: 1px solid rgba(0,0,0,0.1);
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+        }
+        
+        .rate {
+            display: flex;
+            flex-direction: row-reverse;
+            justify-content: flex-end;
+        }
+        
+        .rate input {
+            display: none;
+        }
+        
+        .rate label {
+            color: #ddd;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        
+        .rate.small-rate label {
+            font-size: 1rem;
+        }
+        
+        .rate input:checked ~ label,
+        .rate label:hover,
+        .rate label:hover ~ label {
+            color: #ffc107;
+        }
+        
+        .rate input:checked + label:hover,
+        .rate input:checked ~ label:hover,
+        .rate label:hover ~ input:checked ~ label,
+        .rate input:checked ~ label:hover ~ label {
+            color: #ffc107;
+        }
+        
+        .average-rate label {
+            font-size: 2rem;
+        }
+        
+        .review-content {
+            border-left: 3px solid #0d6efd;
+            padding-left: 1rem;
+        }
+        
+        .avatar {
+            font-weight: bold;
+        }
+    </style>
+{% endblock %}

@@ -16,7 +16,7 @@ use Symfony\Component\Routing\Annotation\Route;
 
 class HomeController extends AbstractController
 {
-    #[Route('/', name: 'app_home')]
+    #[Route('/home', name: 'app_home')]
     public function index(InfosRepository $infosRepository, Request $request, EntityManagerInterface $entityManager, ReviewRepository $reviewRepository): Response
     {   
         //recherche du path du logo
@@ -43,15 +43,15 @@ class HomeController extends AbstractController
             );
             return $this->redirectToRoute('app_home');
         }
-    
-        return $this->render('home/index.html.twig', [
-            'director' => 'Vincent Parrot', 
-            'infos' => $infos,
-            'imagePath' => $imagePath,
-            'form'=> $form,
-            'reviewsApproved' => $reviewsApproved,
-            'averageRate' => $averageRate
+
+        if($this->getUser()){
+            
+        }
+        
+        return $this->render('accueil/accueil.html.twig', [
+            
         ]);
+        
     }
     #[Route('/admin', name: 'app_admin')]
     public function admin(Security $security): Response

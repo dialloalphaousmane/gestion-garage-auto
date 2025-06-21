@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Garage Vincent Parrot - Réparation et vente de véhicules</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary-color: #0d6efd;
+            --secondary-color: #6c757d;
+            --dark-color: #212529;
+            --light-color: #f8f9fa;
+        }
+        
+        /* Header Styles */
+        .navbar-brand img {
+            transition: transform 0.3s ease;
+            height: 80px;
+        }
+        .navbar-brand img:hover {
+            transform: scale(1.05);
+        }
+        
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1283&q=80');
+            background-size: cover;
+            background-position: center;
+            min-height: 500px;
+            color: white;
+        }
+        
+        /* Services Cards */
+        .service-card {
+            transition: all 0.3s ease;
+            border: none;
+            overflow: hidden;
+        }
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+        }
+        
+        /* Testimonials */
+        .testimonial-card {
+            border-left: 4px solid var(--primary-color);
+        }
+        
+        /* Contact Section */
+        .contact-info i {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+        }
+        .footer-links a {
+            transition: color 0.3s ease;
+        }
+        .footer-links a:hover {
+            color: var(--primary-color) !important;
+        }
+        
+        /* Special Offers */
+        .offer-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            z-index: 1;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .hero-section {
+                min-height: 400px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="sticky-top bg-white shadow-sm">
+        <div class="container">
+            <nav class="navbar navbar-expand-lg navbar-light">
+                <div class="container-fluid">
+                    <a class="navbar-brand" href="#">
+                        <img src="logo-garage.png" alt="Mon Logo">
+                    </a>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="navbarNav">
+                        <ul class="navbar-nav ms-auto">
+                            <li class="nav-item">
+                                <a class="nav-link active" href="#">Accueil</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#services">Services</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#vehicles">Véhicules</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#about">À propos</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#contact">Contact</a>
+                            </li>
+
+                            {% if is_granted('ROLE_ADMIN') %}
+                                    <li class="nav-item">
+                                        <a class="nav-link" href="{{ path('app_dash') }}">Dashboard</a>
+                                    </li>
+
+                            {% endif %}
+
+                            {% if app.user %}
+                                    <li class="nav-item">
+                                            <a class="nav-link text-warning" href="{{ path('app_logout') }}">Se deconnecter</a>
+                                    </li>
+                            {% endif %}
+                            <li class="nav-item ms-lg-3">
+                                <a class="btn btn-primary" href="#contact-form">Prendre rendez-vous</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section d-flex align-items-center">
+        <div class="container text-center py-5">
+            <h1 class="display-3 fw-bold mb-4">Votre garage de confiance En Guinée</h1>
+            <p class="lead mb-5">Expert en réparation, entretien et vente de véhicules depuis 9 ans</p>
+            <div class="d-flex justify-content-center gap-3">
+                <a href="#services" class="btn btn-primary btn-lg px-4">Nos services</a>
+                <a href="#contact-form" class="btn btn-outline-light btn-lg px-4">Contactez-nous</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">Nos Services</h2>
+                <p class="lead text-muted">Des prestations de qualité pour votre véhicule</p>
+            </div>
+            
+            <div class="row g-4">
+                <!-- Service 1 -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card service-card h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="service-icon mb-3">
+                                <i class="bi bi-tools"></i>
+                            </div>
+                            <h4 class="card-title">Entretien & Révision</h4>
+                            <p class="card-text text-muted">Vidange, filtres, bougies, courroie de distribution et tous les travaux d'entretien courant.</p>
+                            <a href="#" class="btn btn-outline-primary">En savoir plus</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Service 2 -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card service-card h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="service-icon mb-3">
+                                <i class="bi bi-paint-bucket"></i>
+                            </div>
+                            <h4 class="card-title">Carrosserie</h4>
+                            <p class="card-text text-muted">Réparation de carrosserie après accident, peinture et traitement anti-corrosion.</p>
+                            <a href="#" class="btn btn-outline-primary">En savoir plus</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Service 3 -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card service-card h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="service-icon mb-3">
+                                <i class="bi bi-gear"></i>
+                            </div>
+                            <h4 class="card-title">Mécanique</h4>
+                            <p class="card-text text-muted">Diagnostic électronique, réparation moteur, transmission, freinage et direction.</p>
+                            <a href="#" class="btn btn-outline-primary">En savoir plus</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Service 4 -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card service-card h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="service-icon mb-3">
+                                <i class="bi bi-car-front"></i>
+                            </div>
+                            <h4 class="card-title">Vente de véhicules</h4>
+                            <p class="card-text text-muted">Large choix de véhicules d'occasion révisés et garantis.</p>
+                            <a href="#vehicles" class="btn btn-outline-primary">Voir nos véhicules</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Special Offers -->
+    <section class="py-5 bg-primary text-white">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8 mb-4 mb-lg-0">
+                    <h2 class="fw-bold mb-3">Offre Spéciale du Mois</h2>
+                    <p class="lead mb-0">Révision complète à partir de 149€ au lieu de 199€</p>
+                </div>
+                <div class="col-lg-4 text-lg-end">
+                    <a href="#contact-form" class="btn btn-light btn-lg px-4">Profiter de l'offre</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vehicles Section -->
+    <section id="vehicles" class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">Nos Véhicules d'Occasion</h2>
+                <p class="lead text-muted">Des véhicules contrôlés et garantis</p>
+            </div>
+            
+            <div class="row g-4">
+                <!-- Vehicle 1 -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <span class="offer-badge bg-danger text-white px-3 py-1 rounded-pill">Promo</span>
+                        <img src="https://images.unsplash.com/photo-1494972308805-463bc619d34e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1472&q=80" class="card-img-top" alt="Peugeot 308">
+                        <div class="card-body">
+                            <h5 class="card-title">Peugeot 308</h5>
+                            <p class="card-text text-muted small">Année: 2019 | 45 000 km | Diesel</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="fw-bold text-primary">14 990€</span>
+                                <span class="text-decoration-line-through text-muted small">16 500€</span>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-white border-0">
+                            <a href="#" class="btn btn-outline-primary w-100">Voir détails</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Vehicle 2 -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <img src="https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" class="card-img-top" alt="Renault Clio">
+                        <div class="card-body">
+                            <h5 class="card-title">Renault Clio</h5>
+                            <p class="card-text text-muted small">Année: 2020 | 30 000 km | Essence</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="fw-bold text-primary">12 750€</span>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-white border-0">
+                            <a href="#" class="btn btn-outline-primary w-100">Voir détails</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Vehicle 3 -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <img src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1374&q=80" class="card-img-top" alt="Volkswagen Golf">
+                        <div class="card-body">
+                            <h5 class="card-title">Volkswagen Golf</h5>
+                            <p class="card-text text-muted small">Année: 2018 | 60 000 km | Diesel</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="fw-bold text-primary">17 250€</span>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-white border-0">
+                            <a href="#" class="btn btn-outline-primary w-100">Voir détails</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Vehicle 4 -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <img src="https://images.unsplash.com/photo-1550355291-bbee04a92027?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1476&q=80" class="card-img-top" alt="Audi A3">
+                        <div class="card-body">
+                            <h5 class="card-title">Audi A3</h5>
+                            <p class="card-text text-muted small">Année: 2021 | 25 000 km | Essence</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="fw-bold text-primary">24 900€</span>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-white border-0">
+                            <a href="#" class="btn btn-outline-primary w-100">Voir détails</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-5">
+                <a href="#" class="btn btn-primary px-4">Voir tous nos véhicules</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-5 bg-light">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <img src="https://images.unsplash.com/photo-1608506876688-abf5e89f6d7a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" class="img-fluid rounded" alt="Notre garage">
+                </div>
+                <div class="col-lg-6">
+                    <h2 class="fw-bold mb-4">Notre Garage</h2>
+                    <p class="lead">Vincent Parrot, ancien mécanicien de compétition, a créé son garage en 2008 avec une philosophie : offrir un service de qualité à des prix justes.</p>
+                    <p>Aujourd'hui, notre équipe de 12 professionnels vous accueille du lundi au samedi pour l'entretien, la réparation et la vente de votre véhicule.</p>
+                    <div class="row mt-4">
+                        <div class="col-md-6 mb-3">
+                            <div class="d-flex align-items-center">
+                                <i class="bi bi-check-circle-fill text-primary me-2"></i>
+                                <span>15 ans d'expérience</span>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="d-flex align-items-center">
+                                <i class="bi bi-check-circle-fill text-primary me-2"></i>
+                                <span>12 spécialistes</span>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="d-flex align-items-center">
+                                <i class="bi bi-check-circle-fill text-primary me-2"></i>
+                                <span>Garantie 12 mois</span>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="d-flex align-items-center">
+                                <i class="bi bi-check-circle-fill text-primary me-2"></i>
+                                <span>Financement possible</span>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="#" class="btn btn-primary mt-3">En savoir plus</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">Ils nous font confiance</h2>
+                <p class="lead text-muted">Ce que nos clients disent de nous</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm p-3 testimonial-card">
+                        <div class="card-body">
+                            <div class="d-flex mb-3">
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                            </div>
+                            <p class="card-text mb-4">"Excellent service ! Mon véhicule est comme neuf après la révision. Je recommande vivement ce garage."</p>
+                            <div class="d-flex align-items-center">
+                                <div class="flex-shrink-0">
+                                    <img src="https://randomuser.me/api/portraits/women/43.jpg" class="rounded-circle" width="50" alt="Client">
+                                </div>
+                                <div class="flex-grow-1 ms-3">
+                                    <h6 class="mb-0">Sophie Martin</h6>
+                                    <small class="text-muted">Client depuis 2019</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm p-3 testimonial-card">
+                        <div class="card-body">
+                            <div class="d-flex mb-3">
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                            </div>
+                            <p class="card-text mb-4">"J'ai acheté ma voiture ici et je suis très satisfait. Le suivi après-vente est impeccable."</p>
+                            <div class="d-flex align-items-center">
+                                <div class="flex-shrink-0">
+                                    <img src="https://randomuser.me/api/portraits/men/32.jpg" class="rounded-circle" width="50" alt="Client">
+                                </div>
+                                <div class="flex-grow-1 ms-3">
+                                    <h6 class="mb-0">Thomas Dubois</h6>
+                                    <small class="text-muted">Client depuis 2021</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm p-3 testimonial-card">
+                        <div class="card-body">
+                            <div class="d-flex mb-3">
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-half text-warning"></i>
+                            </div>
+                            <p class="card-text mb-4">"Réparation rapide et efficace après mon accident. Le devoir était respecté à l'euro près."</p>
+                            <div class="d-flex align-items-center">
+                                <div class="flex-shrink-0">
+                                    <img src="https://randomuser.me/api/portraits/women/65.jpg" class="rounded-circle" width="50" alt="Client">
+                                </div>
+                                <div class="flex-grow-1 ms-3">
+                                    <h6 class="mb-0">Émilie Laurent</h6>
+                                    <small class="text-muted">Client depuis 2022</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-5 bg-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-5 mb-5 mb-lg-0">
+                    <h2 class="fw-bold mb-4">Nous contacter</h2>
+                    <p class="mb-4">Besoin d'un devis, d'un rendez-vous ou d'informations ? Notre équipe est à votre écoute.</p>
+                    
+                    <div class="contact-info mb-4">
+                        <div class="d-flex mb-3">
+                            <i class="bi bi-geo-alt-fill me-3"></i>
+                            <div>
+                                <h5 class="mb-0">Adresse</h5>
+                                <p class="mb-0">123 Avenue du Garage, 31000 Toulouse</p>
+                            </div>
+                        </div>
+                        
+                        <div class="d-flex mb-3">
+                            <i class="bi bi-telephone-fill me-3"></i>
+                            <div>
+                                <h5 class="mb-0">Téléphone</h5>
+                                <p class="mb-0">05 12 34 56 78</p>
+                            </div>
+                        </div>
+                        
+                        <div class="d-flex mb-3">
+                            <i class="bi bi-envelope-fill me-3"></i>
+                            <div>
+                                <h5 class="mb-0">Email</h5>
+                                <p class="mb-0">contact@garagevincentparrot.com</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h5 class="mb-3">Horaires d'ouverture</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><strong>Lundi-Vendredi:</strong> 8h30-12h00 / 14h00-18h30</li>
+                        <li class="mb-2"><strong>Samedi:</strong> 9h00-12h00</li>
+                        <li><strong>Dimanche:</strong> Fermé</li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-7">
+                    <div class="card border-0 shadow-sm" id="contact-form">
+                        <div class="card-body p-4">
+                            <h3 class="card-title mb-4">Formulaire de contact</h3>
+                            <form>
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label for="name" class="form-label">Nom complet</label>
+                                        <input type="text" class="form-control" id="name" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="email" class="form-label">Email</label>
+                                        <input type="email" class="form-control" id="email" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="phone" class="form-label">Téléphone</label>
+                                        <input type="tel" class="form-control" id="phone">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="subject" class="form-label">Sujet</label>
+                                        <select class="form-select" id="subject">
+                                            <option value="service">Demande de service</option>
+                                            <option value="vehicle">Demande sur un véhicule</option>
+                                            <option value="appointment">Prise de rendez-vous</option>
+                                            <option value="other">Autre demande</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-12">
+                                        <label for="message" class="form-label">Message</label>
+                                        <textarea class="form-control" id="message" rows="4" required></textarea>
+                                    </div>
+                                    <div class="col-12">
+                                        <button type="submit" class="btn btn-primary px-4">Envoyer le message</button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <div class="map-container">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2889.013365068558!2d1.4442493153653084!3d43.60446217912312!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12aebb6fec7552ff%3A0x406f69c2f411030!2sToulouse!5e0!3m2!1sfr!2sfr!4v1624456789012!5m2!1sfr!2sfr" width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+    </div>
+
+    <!-- Footer -->
+    <footer class="py-5 text-white">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <img src="logo-garage-white.png" alt="Logo Garage Vincent Parrot" class="mb-3" width="180">
+                    <p>Garage Vincent Parrot - Réparation et vente de véhicules à sinotruck  depuis 2016.</p>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-white"><i class="bi bi-facebook fs-4"></i></a>
+                        <a href="#" class="text-white"><i class="bi bi-instagram fs-4"></i></a>
+                        <a href="#" class="text-white"><i class="bi bi-linkedin fs-4"></i></a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-4">
+                    <h5 class="mb-3">Services</h5>
+                    <ul class="nav flex-column footer-links">
+                        <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-white-50">Entretien</a></li>
+                        <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-white-50">Réparation</a></li>
+                        <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-white-50">Carrosserie</a></li>
+                        <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-white-50">Vente véhicules</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-2 col-md-4">
+                    <h5 class="mb-3">Liens utiles</h5>
+                    <ul class="nav flex-column footer-links">
+                        <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-white-50">Accueil</a></li>
+                        <li class="nav-item mb-2"><a href="#services" class="nav-link p-0 text-white-50">Services</a></li>
+                        <li class="nav-item mb-2"><a href="#vehicles" class="nav-link p-0 text-white-50">Véhicules</a></li>
+                        <li class="nav-item mb-2"><a href="#contact" class="nav-link p-0 text-white-50">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-4 col-md-4">
+                    <h5 class="mb-3">Newsletter</h5>
+                    <p>Abonnez-vous pour recevoir nos offres spéciales</p>
+                    <form>
+                        <div class="input-group mb-3">
+                            <input type="email" class="form-control" placeholder="Votre email">
+                            <button class="btn btn-primary" type="button">S'abonner</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="border-top mt-4 pt-4">
+                <div class="row">
+                    <div class="col-md-6 text-center text-md-start">
+                        <p class="mb-0">&copy; 2025 sinotruck. Tous droits réservés.</p>
+                    </div>
+                    <div class="col-md-6 text-center text-md-end">
+                        <ul class="nav justify-content-center justify-content-md-end">
+                            <li class="nav-item"><a href="#" class="nav-link px-2 text-white-50">Mentions légales</a></li>
+                            <li class="nav-item"><a href="#" class="nav-link px-2 text-white-50">Politique de confidentialité</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

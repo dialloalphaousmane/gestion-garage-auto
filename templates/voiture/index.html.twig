@@ -1,0 +1,139 @@
+{% extends 'dash_base.html.twig' %}
+
+{% block title %}Gestion des Véhicules{% endblock %}
+
+{% block breadcrumb_items %}
+    <li class="breadcrumb-item"><a href="{{ path('app_dash') }}">Dashboard</a></li>
+    <li class="breadcrumb-item active">Véhicules</li>
+{% endblock %}
+
+{% block page_title_text %}Gestion des Véhicules{% endblock %}
+
+{% block page_actions %}
+    <a href="{{ path('app_voiture_new') }}" class="btn btn-primary">
+        <i class="bi bi-plus-circle"></i> Ajouter un véhicule
+    </a>
+{% endblock %}
+
+{% block content %}
+<div class="card border-0 shadow-sm">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th class="ps-4">#ID</th>
+                        <th>Modèle</th>
+                        <th>Marque</th>
+                        <th>Nom</th>
+                        <th class="text-end">Prix</th>
+                        <th class="text-end pe-4">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for voiture in voitures %}
+                    <tr>
+                        <td class="ps-4 text-muted">{{ voiture.id }}</td>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <div class="flex-shrink-0 me-3">
+                                    
+                                </div>
+                                <div class="flex-grow-1">
+                                    <h6 class="mb-0">{{ voiture.modele }}</h6>
+                                    <small class="text-muted"></small>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="badge bg-primary bg-opacity-10 text-primary">
+                                {{ voiture.marque }}
+                            </span>
+                        </td>
+                        <td>{{ voiture.nom }}</td>
+                        <td class="text-end">
+                            <span class="fw-bold">{{ voiture.prix }}</span>
+                        </td>
+                        <td class="text-end pe-4">
+                            <div class="btn-group" role="group">
+                                <a href="{{ path('app_voiture_show', {'id': voiture.id}) }}" 
+                                   class="btn btn-sm btn-outline-primary"
+                                   data-bs-toggle="tooltip" 
+                                   title="Voir détails">
+                                    <i class="bi bi-eye"></i>
+                                </a>
+                                <a href="{{ path('app_voiture_edit', {'id': voiture.id}) }}" 
+                                   class="btn btn-sm btn-outline-secondary"
+                                   data-bs-toggle="tooltip" 
+                                   title="Modifier">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+                                <form method="post" action="{{ path('app_voiture_delete', {'id': voiture.id}) }}" 
+                                      onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer ce véhicule ?');"
+                                      class="d-inline">
+                                    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ voiture.id) }}">
+                                    <button class="btn btn-sm btn-outline-danger"
+                                            data-bs-toggle="tooltip" 
+                                            title="Supprimer">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="6" class="text-center py-5">
+                            <div class="py-5">
+                                <i class="bi bi-car-front text-muted" style="font-size: 3rem;"></i>
+                                <h5 class="mt-3">Aucun véhicule trouvé</h5>
+                                <p class="text-muted">Commencez par ajouter votre premier véhicule</p>
+                                <a href="{{ path('app_voiture_new') }}" class="btn btn-primary mt-2">
+                                    <i class="bi bi-plus-circle"></i> Ajouter un véhicule
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    {% if voitures|length > 0 %}
+    <div class="card-footer bg-white border-0">
+        <div class="d-flex justify-content-between align-items-center">
+            <div class="text-muted">
+                Affichage de <strong>{{ voitures|length }}</strong> véhicule(s)
+            </div>
+            <nav>
+                <ul class="pagination pagination-sm mb-0">
+                    <li class="page-item disabled">
+                        <a class="page-link" href="#" tabindex="-1">Précédent</a>
+                    </li>
+                    <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                    <li class="page-item"><a class="page-link" href="#">2</a></li>
+                    <li class="page-item"><a class="page-link" href="#">3</a></li>
+                    <li class="page-item">
+                        <a class="page-link" href="#">Suivant</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block javascripts %}
+{{ parent() }}
+<script>
+// Activer les tooltips
+document.addEventListener('DOMContentLoaded', function() {
+    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+    var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+        return new bootstrap.Tooltip(tooltipTriggerEl);
+    });
+});
+</script>
+{% endblock %}

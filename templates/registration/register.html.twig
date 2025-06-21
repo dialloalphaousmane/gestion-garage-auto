@@ -1,0 +1,259 @@
+{% extends 'auth.html.twig' %}
+
+{% block title %}Créer un compte{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card shadow-lg border-0 rounded-lg">
+                <div class="card-header bg-primary text-white text-center py-4">
+                    <h1 class="h3 mb-0 fw-light"><i class="bi bi-person-plus me-2"></i>Créer votre compte</h1>
+                </div>
+                
+                <div class="card-body p-5">
+                    {{ form_errors(registrationForm) }}
+
+                    {{ form_start(registrationForm, {'attr': {'class': 'needs-validation', 'novalidate': 'novalidate'}}) }}
+                    
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                {{ form_row(registrationForm.firstname, {
+                                    'attr': {
+                                        'class': 'form-control-lg',
+                                        'placeholder': 'Prénom'
+                                    },
+                                    'label_attr': {
+                                        'class': 'form-label fw-bold'
+                                    },
+                                    'row_attr': {
+                                        'class': 'form-floating'
+                                    }
+                                }) }}
+                            </div>
+                            <div class="col-md-6">
+                                {{ form_row(registrationForm.lastname, {
+                                    'attr': {
+                                        'class': 'form-control-lg',
+                                        'placeholder': 'Nom'
+                                    },
+                                    'label_attr': {
+                                        'class': 'form-label fw-bold'
+                                    },
+                                    'row_attr': {
+                                        'class': 'form-floating'
+                                    }
+                                }) }}
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            {{ form_row(registrationForm.email, {
+                                'attr': {
+                                    'class': 'form-control-lg',
+                                    'placeholder': 'Email'
+                                },
+                                'label_attr': {
+                                    'class': 'form-label fw-bold'
+                                },
+                                'row_attr': {
+                                    'class': 'form-floating'
+                                }
+                            }) }}
+                        </div>
+
+                        <div class="mb-4">
+                            {{ form_row(registrationForm.plainPassword, {
+                                'label': 'Mot de passe',
+                                'attr': {
+                                    'class': 'form-control-lg',
+                                    'placeholder': 'Créez un mot de passe'
+                                },
+                                'label_attr': {
+                                    'class': 'form-label fw-bold'
+                                },
+                                'row_attr': {
+                                    'class': 'form-floating'
+                                },
+                                'help': 'Minimum 8 caractères avec chiffres et lettres'
+                            }) }}
+                        </div>
+
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                {{ form_row(registrationForm.telephon, {
+                                    'attr': {
+                                        'class': 'form-control-lg',
+                                        'placeholder': 'Téléphone'
+                                    },
+                                    'label_attr': {
+                                        'class': 'form-label fw-bold'
+                                    },
+                                    'row_attr': {
+                                        'class': 'form-floating'
+                                    }
+                                }) }}
+                            </div>
+                            <div class="col-md-6">
+                                {{ form_row(registrationForm.address, {
+                                    'attr': {
+                                        'class': 'form-control-lg',
+                                        'placeholder': 'Adresse'
+                                    },
+                                    'label_attr': {
+                                        'class': 'form-label fw-bold'
+                                    },
+                                    'row_attr': {
+                                        'class': 'form-floating'
+                                    }
+                                }) }}
+                            </div>
+                        </div>
+
+                        <div class="mb-4 form-check">
+                            {{ form_widget(registrationForm.agreeTerms, {
+                                'attr': {
+                                    'class': 'form-check-input'
+                                }
+                            }) }}
+                            {{ form_label(registrationForm.agreeTerms, null, {
+                                'label_attr': {
+                                    'class': 'form-check-label'
+                                }
+                            }) }}
+                            <small class="form-text text-muted d-block mt-1">
+                                En vous inscrivant, vous acceptez nos <a href="#" data-bs-toggle="modal" data-bs-target="#termsModal">Conditions Générales</a> et notre <a href="#" data-bs-toggle="modal" data-bs-target="#privacyModal">Politique de Confidentialité</a>.
+                            </small>
+                        </div>
+                        
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg rounded-pill py-3">
+                                <i class="bi bi-check-circle-fill me-2"></i>S'inscrire maintenant
+                            </button>
+                        </div>
+                        
+                        <div class="text-center mt-4">
+                            <p class="mb-0">Déjà un compte? <a href="{{ path('app_login') }}" class="text-primary fw-bold">Connectez-vous ici</a></p>
+                        </div>
+                    {{ form_end(registrationForm) }}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Conditions Générales -->
+<div class="modal fade" id="termsModal" tabindex="-1" aria-labelledby="termsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title" id="termsModalLabel">Conditions Générales d'Utilisation</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <!-- Contenu des CGU ici -->
+                
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-bs-dismiss="modal">J'ai compris</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Politique de Confidentialité -->
+<div class="modal fade" id="privacyModal" tabindex="-1" aria-labelledby="privacyModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title" id="privacyModalLabel">Politique de Confidentialité</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <!-- Contenu de la politique de confidentialité ici -->
+                
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-bs-dismiss="modal">J'ai compris</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .form-control-lg {
+        padding: 1rem 1rem;
+        font-size: 1.1rem;
+    }
+    .form-floating label {
+        padding: 1.5rem 1rem;
+    }
+    .form-check-input {
+        width: 1.2em;
+        height: 1.2em;
+        margin-top: 0.2em;
+    }
+    .form-check-label {
+        margin-left: 0.5em;
+    }
+    .card {
+        border-radius: 1rem;
+        overflow: hidden;
+    }
+    .card-header {
+        border-radius: 0 !important;
+    }
+    .password-strength {
+        height: 5px;
+        margin-top: 5px;
+        background: #e9ecef;
+    }
+    .password-strength-bar {
+        height: 100%;
+        width: 0;
+        transition: width 0.3s;
+    }
+</style>
+
+<script>
+// Script pour la force du mot de passe (optionnel)
+document.addEventListener('DOMContentLoaded', function() {
+    const passwordInput = document.querySelector('#registration_form_plainPassword_first');
+    if (passwordInput) {
+        passwordInput.addEventListener('input', function() {
+            const strengthBar = document.createElement('div');
+            strengthBar.className = 'password-strength-bar';
+            
+            const strengthContainer = document.querySelector('.password-strength-container');
+            if (!strengthContainer) {
+                const container = document.createElement('div');
+                container.className = 'password-strength-container mt-2';
+                container.innerHTML = '<div class="password-strength"><div class="password-strength-bar"></div></div>';
+                passwordInput.parentNode.appendChild(container);
+            }
+            
+            const strength = calculatePasswordStrength(this.value);
+            const bar = document.querySelector('.password-strength-bar');
+            bar.style.width = strength + '%';
+            bar.style.backgroundColor = getStrengthColor(strength);
+        });
+    }
+});
+
+function calculatePasswordStrength(password) {
+    let strength = 0;
+    if (password.length > 0) strength += 20;
+    if (password.length > 5) strength += 20;
+    if (password.match(/[A-Z]/)) strength += 20;
+    if (password.match(/[0-9]/)) strength += 20;
+    if (password.match(/[^A-Za-z0-9]/)) strength += 20;
+    return Math.min(strength, 100);
+}
+
+function getStrengthColor(strength) {
+    if (strength < 40) return '#dc3545';
+    if (strength < 70) return '#ffc107';
+    return '#28a745';
+}
+</script>
+{% endblock %}

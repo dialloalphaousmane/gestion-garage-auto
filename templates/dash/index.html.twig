@@ -1,0 +1,56 @@
+{# templates/dashboard/index.html.twig #}
+{% extends 'dash_base.html.twig' %}
+
+{% block title %}Tableau de bord{% endblock %}
+
+{% block breadcrumb_items %}
+    <li class="breadcrumb-item active">Tableau de bord</li>
+{% endblock %}
+
+{% block content %}
+    <div class="row g-4">
+        <!-- Stats Cards -->
+        <div class="col-xl-3 col-md-6">
+            <div class="card dashboard-card">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-muted mb-2">Rendez-vous</h6>
+                            <h3 class="mb-0">appoint_count</h3>
+                            <small class="text-success">
+                                <i class="bi bi-arrow"></i> 
+                                
+                            </small>
+                        </div>
+                        <div class="bg-primary bg-opacity-10 text-primary p-3 rounded">
+                            <i class="bi bi-calendar-check fs-4"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Add more cards/content here -->
+        
+        <!-- Example Chart Section -->
+        <div class="col-12">
+            <div class="card dashboard-card">
+                <div class="card-header">
+                    <h5 class="mb-0">Activité récente</h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="activityChart" height="300"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    
+{% endblock %}
