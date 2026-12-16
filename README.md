@@ -85,13 +85,10 @@ Si vous avez des soucis avec l'importation de la base de données, j'ai mis le f
 $ symfony server:start
 et le site devrait normalement fonctionner.
 ***
-# Connection en tant qu'admin :
-email : alpha@test.com
-Mot de passe : alpho224
+## Accès à l'administration
 
-(ou bien créer un nouvel administrateur directement dans votre Gestionnaire de Base de données)
-***
-***
+Créez un compte administrateur local selon la configuration de développement. N'utilisez pas de compte de démonstration en production.
+
 ## Améliorations à prévoir
 ***
 L'amélioration la plus importante à prévoir, serait d'améliorer la saisie des annonces des véhicules en regroupant toutes les entrées de données dans un seul formulaire (en utilisant EasyAdmin ou bien dans la nouvelle interface d'administration).
